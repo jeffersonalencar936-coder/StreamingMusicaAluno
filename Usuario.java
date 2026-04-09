@@ -2,17 +2,37 @@ import java.util.ArrayList;
 
 public class Usuario {
 
-    String nome;
-    ArrayList<Playlist> playlists = new ArrayList<>();
+    private String nome;
+    private ArrayList<Playlist> playlists;
+
+    public Usuario() {
+        this.playlists = new ArrayList<>();
+    }
 
     public Usuario(String nome) {
-        this.nome = nome;
+        this();
+        setNome(nome);
+    }
+
+    public String getNome() { return nome; }
+    public ArrayList<Playlist> getPlaylists() { return playlists; }
+
+    public void setNome(String nome) {
+        if (nome == null || nome.trim().isEmpty())
+            throw new IllegalArgumentException("Nome inválido");
+        this.nome = nome.trim();
     }
 
     public void criarPlaylist(String nomePlaylist) {
         Playlist nova = new Playlist(nomePlaylist);
-        playlists.add(nova);
+        adicionarPlaylist(nova);
         System.out.println("✅ Playlist criada!");
+    }
+
+    public void adicionarPlaylist(Playlist p) {
+        if (p == null)
+            throw new IllegalArgumentException("Playlist não pode ser null");
+        playlists.add(p);
     }
 
     public Playlist getPlaylist(int indice) {
@@ -29,7 +49,7 @@ public class Usuario {
         }
 
         for (int i = 0; i < playlists.size(); i++) {
-            System.out.println(i + " - " + playlists.get(i).nome);
+            System.out.println(i + " - " + playlists.get(i).getNome());
         }
     }
 }
