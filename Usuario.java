@@ -1,55 +1,36 @@
 import java.util.ArrayList;
 
 public class Usuario {
+    protected String nome;
+    protected String email;
+    protected ArrayList<Playlist> playlists;
+    protected ArrayList<Musica> historicoReproducao;
 
-    private String nome;
-    private ArrayList<Playlist> playlists;
-
-    public Usuario() {
+    public Usuario(String nome, String email) {
+        this.nome = nome;
+        this.email = email;
         this.playlists = new ArrayList<>();
+        this.historicoReproducao = new ArrayList<>();
     }
 
-    public Usuario(String nome) {
-        this();
-        setNome(nome);
+    public void reproduzirMusica(Musica musica) {
+        System.out.println("🎵 Reproduzindo: " + musica.getTitulo());
+        historicoReproducao.add(musica);
     }
 
-    public String getNome() { return nome; }
-    public ArrayList<Playlist> getPlaylists() { return playlists; }
-
-    public void setNome(String nome) {
-        if (nome == null || nome.trim().isEmpty())
-            throw new IllegalArgumentException("Nome inválido");
-        this.nome = nome.trim();
-    }
-
-    public void criarPlaylist(String nomePlaylist) {
-        Playlist nova = new Playlist(nomePlaylist);
-        adicionarPlaylist(nova);
-        System.out.println("✅ Playlist criada!");
-    }
-
-    public void adicionarPlaylist(Playlist p) {
-        if (p == null)
-            throw new IllegalArgumentException("Playlist não pode ser null");
-        playlists.add(p);
-    }
-
-    public Playlist getPlaylist(int indice) {
-        if (indice >= 0 && indice < playlists.size()) {
-            return playlists.get(indice);
-        }
-        return null;
-    }
-
-    public void listarPlaylists() {
-        if (playlists.isEmpty()) {
-            System.out.println("Nenhuma playlist.");
+    public void exibirHistorico() {
+        System.out.println("\n--- HISTÓRICO ---");
+        if (historicoReproducao.isEmpty()) {
+            System.out.println("Vazio.");
             return;
         }
-
-        for (int i = 0; i < playlists.size(); i++) {
-            System.out.println(i + " - " + playlists.get(i).getNome());
+        for (Musica m : historicoReproducao) {
+            m.exibir();
         }
+    }
+
+    // OVERLOADING
+    public void reproduzirMusica(String titulo) {
+        System.out.println("🔍 Buscando música: " + titulo);
     }
 }
