@@ -1,33 +1,30 @@
 import java.util.ArrayList;
 
 public class Playlist {
-
-    String nome;
-    ArrayList<Musica> musicas = new ArrayList<>();
+    private String nome;
+    protected ArrayList<Musica> musicas;
 
     public Playlist(String nome) {
         this.nome = nome;
+        this.musicas = new ArrayList<>();
     }
 
-    public void adicionarMusica(Musica m) {
-        musicas.add(m);
+    public String getNome() {
+        return nome;
     }
 
-    public void removerMusica(int indice) {
-        if (indice >= 0 && indice < musicas.size()) {
-            musicas.remove(indice);
-        }
+    public ArrayList<Musica> getMusicas() {
+        return musicas;
     }
 
-    public void listarMusicas() {
-        if (musicas.isEmpty()) {
-            System.out.println("Playlist vazia.");
-            return;
-        }
+    public void adicionarMusica(Musica musica) {
+        musicas.add(musica);
+    }
 
-        for (int i = 0; i < musicas.size(); i++) {
-            System.out.print((i + 1) + ". ");
-            musicas.get(i).exibir();
+    public void exibir() {
+        System.out.println("\n📁 Playlist: " + nome);
+        for (Musica m : musicas) {
+            m.exibir();
         }
     }
 }
