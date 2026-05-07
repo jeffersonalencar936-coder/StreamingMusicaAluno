@@ -12,12 +12,16 @@ public class UsuarioPremium extends Usuario {
     }
 
     @Override
+    public String getTipo() {
+        return "Premium";
+    }
+
+    @Override
     public void reproduzirMusica(Musica musica) {
         System.out.println("🎧 Reproduzindo em ALTA QUALIDADE: " + musica.getTitulo());
         historicoReproducao.add(musica);
     }
 
-    // Overloading (exemplo)
     public void baixarMusica(Musica musica) {
         if (!musicasBaixadas.contains(musica)) {
             musicasBaixadas.add(musica);
@@ -32,5 +36,13 @@ public class UsuarioPremium extends Usuario {
         for (Musica m : musicasBaixadas) {
             m.exibir();
         }
+    }
+
+    public String getPlano() {
+        return plano;
+    }
+
+    public ArrayList<Musica> getMusicasBaixadas() {
+        return musicasBaixadas;
     }
 }

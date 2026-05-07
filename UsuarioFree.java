@@ -9,6 +9,11 @@ public class UsuarioFree extends Usuario {
     }
 
     @Override
+    public String getTipo() {
+        return "Free";
+    }
+
+    @Override
     public void reproduzirMusica(Musica musica) {
         contadorReproducoes++;
 
@@ -31,5 +36,6 @@ public class UsuarioFree extends Usuario {
 
     private void exibirAnuncio() {
         System.out.println("\n📢 ANÚNCIO: Assine Premium para benefícios!\n");
+        Main.incrementarAnuncios();
     }
 }

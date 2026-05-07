@@ -1,6 +1,6 @@
 import java.util.ArrayList;
 
-public class Usuario {
+public abstract class Usuario {
     protected String nome;
     protected String email;
     protected ArrayList<Playlist> playlists;
@@ -12,6 +12,8 @@ public class Usuario {
         this.playlists = new ArrayList<>();
         this.historicoReproducao = new ArrayList<>();
     }
+
+    public abstract String getTipo();
 
     public void reproduzirMusica(Musica musica) {
         System.out.println("🎵 Reproduzindo: " + musica.getTitulo());
@@ -29,8 +31,23 @@ public class Usuario {
         }
     }
 
-    // OVERLOADING
     public void reproduzirMusica(String titulo) {
         System.out.println("🔍 Buscando música: " + titulo);
+    }
+
+    public String getNome() {
+        return nome;
+    }
+
+    public String getEmail() {
+        return email;
+    }
+
+    public ArrayList<Playlist> getPlaylists() {
+        return playlists;
+    }
+
+    public ArrayList<Musica> getHistoricoReproducao() {
+        return historicoReproducao;
     }
 }
