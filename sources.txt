@@ -1,0 +1,12 @@
+src/br/com/streaming/util/Validador.java
+src/br/com/streaming/util/FormatadorTempo.java
+src/br/com/streaming/principal/StreamingMusica.java
+src/br/com/streaming/modelo/UsuarioFree.java
+src/br/com/streaming/modelo/UsuarioPremium.java
+src/br/com/streaming/modelo/PlaylistAutomatica.java
+src/br/com/streaming/modelo/Usuario.java
+src/br/com/streaming/modelo/Musica.java
+src/br/com/streaming/modelo/Playlist.java
+src/br/com/streaming/servico/Baixavel.java
+src/br/com/streaming/servico/GeradorRecomendacoes.java
+src/br/com/streaming/servico/Reproduzivel.java
